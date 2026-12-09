@@ -6,6 +6,7 @@ import { EducationSection } from './components/EducationSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
+import { PortfolioAssistant } from './components/PortfolioAssistant';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { portfolioData } from './data';
@@ -79,6 +80,7 @@ export function App() {
       </main>
 
       <Footer />
+      <PortfolioAssistant />
     </div>
   );
 }

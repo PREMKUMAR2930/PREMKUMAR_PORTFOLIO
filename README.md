@@ -6,6 +6,7 @@ A modern, responsive personal developer portfolio built with **React**, **TypeSc
 
 - **Framework:** React 19 + TypeScript + Vite
 - **Styling:** Plain responsive CSS with glassmorphism, dark navy/purple radial glows, and `prefers-reduced-motion` support
+- **AI Assistant:** Vercel AI SDK (`ai`, `@ai-sdk/react`) with `ToolLoopAgent` and a Vercel Function endpoint (`/api/chat`)
 - **Icons:** `lucide-react` + lightweight inline SVG brand marks
 - **Typography:** Google Fonts (`Outfit` for headings, `Inter` for body text, `JetBrains Mono` for code snippet)
 
@@ -35,6 +36,16 @@ A modern, responsive personal developer portfolio built with **React**, **TypeSc
    npm run preview
    ```
 
+5. **Run with the AI Assistant API locally (via Vercel CLI)**
+
+   Plain `vite` serves the static SPA without serverless functions. To test `/api/chat` locally, set `AI_GATEWAY_API_KEY` in `.env.local` (or link a Vercel project with `vercel env pull`) and run:
+
+   ```bash
+   npx vercel dev
+   ```
+
+   When deployed on Vercel, AI Gateway authenticates automatically via Vercel OIDC (`VERCEL_OIDC_TOKEN`) or your configured `AI_GATEWAY_API_KEY`.
+
 ## What to Update Before Deploying
 
 All editable profile data, links, skills, projects, education, and certificates live in [`src/data.ts`](src/data.ts):
@@ -57,6 +68,8 @@ All editable profile data, links, skills, projects, education, and certificates 
 
 ```text
 Portfolio/
+├── api/
+│   └── chat.ts
 ├── index.html
 ├── package.json
 ├── README.md
@@ -73,6 +86,8 @@ Portfolio/
     ├── main.tsx
     ├── hooks/
     │   └── useReveal.ts
+    ├── lib/
+    │   └── portfolio-agent.ts
     └── components/
         ├── AboutSection.tsx
         ├── BrandIcons.tsx
@@ -82,6 +97,7 @@ Portfolio/
         ├── Footer.tsx
         ├── HeroSection.tsx
         ├── Navbar.tsx
+        ├── PortfolioAssistant.tsx
         ├── ProjectsSection.tsx
         ├── Reveal.tsx
         ├── SectionHeader.tsx
